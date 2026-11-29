@@ -2,11 +2,11 @@
 
 登壇スライドを Marp で作るときの、ストーリー・文言・図・余白の型をまとめたスキルです。Claude Code などのAIエージェントに読ませる形にしてあり、人が読んでもそのまま使えます。
 
-AIにスライドを書かせると、体裁は整うのに話が薄くなりがちです。作者の [@minorun365](https://x.com/minorun365) が自分の登壇資料を作るなかでエージェントへ繰り返し伝えてきた直し方を、規則と検査スクリプト、2つのテーマにしました。
+AIにスライドを書かせると、体裁は整うのに話が薄くなりがちです。作者の [@minorun365](https://x.com/minorun365) が自分の登壇資料を作るなかでエージェントへ繰り返し伝えてきた直し方を、規則と検査スクリプト、テーマにしました。
 
 <picture>
   <source media="(max-width: 767px)" srcset="examples/sample/preview-sp.png">
-  <img src="examples/sample/preview.png" alt="淡色テーマの見本デッキ">
+  <img src="examples/sample/preview.png" alt="見本デッキ">
 </picture>
 
 ## 中身
@@ -14,17 +14,11 @@ AIにスライドを書かせると、体裁は整うのに話が薄くなりが
 | 場所 | 内容 |
 |---|---|
 | `skills/minorun-marp` | スキル本体。入口の `SKILL.md` に毎回守ることと着手の順序があり、作業に応じて `references/` の9ファイルを開く |
-| `theme/minorun-glass.css` | 淡いターコイズの地にガラスのカードを重ねたテーマ。新しいデッキの既定 |
-| `theme/minorun-dark.css` | 黒地にシアンのテーマ |
+| `theme/minorun-glass.css` | 淡いターコイズの地にガラスのカードを重ねたテーマ |
 | `tools/` | 書き出したPDF・原稿・SVGを実測する検査スクリプトと、まとめて流す `check-all.py` |
-| `examples/` | `sample` は淡色、`sample-dark` は黒地の見本デッキ。`broken` は検査が反応することを確かめるために、わざと崩した版 |
+| `examples/` | `sample` は見本デッキ。`broken` は検査が反応することを確かめるために、わざと崩した版 |
 
-`references/` は、ストーリー、文言、過去のデッキからの組み方と直し方、図と挿絵、講義とハンズオン、尺の見積り、余白と検査、2つのテーマの使い方に分かれています。
-
-<picture>
-  <source media="(max-width: 767px)" srcset="examples/sample-dark/preview-sp.png">
-  <img src="examples/sample-dark/preview.png" alt="黒地テーマの見本デッキ">
-</picture>
+`references/` は、ストーリー、文言、過去のデッキからの組み方と直し方、図と挿絵、講義とハンズオン、尺の見積り、余白と検査、テーマの使い方に分かれています。
 
 ## 入れ方
 
@@ -58,7 +52,7 @@ python3 tools/check-all.py deck.md --all
 
 ## フォント
 
-淡色のテーマは、見出しに macOS 付属の凸版文久見出しゴシック、本文に有償の筑紫A丸ゴシックを第一候補にしています。無い環境では、ヒラギノか、Web フォントの Zen Kaku Gothic New と Zen Maru Gothic で表示されます。黒地のテーマは丸ゴシック系を想定していて、Zen Maru Gothic を入れておくと揃います。どちらも、作者が公開している登壇資料とは字形が少し違って見えることがあります。
+テーマは、見出しに macOS 付属の凸版文久見出しゴシック、本文に有償の筑紫A丸ゴシックを第一候補にしています。無い環境では、ヒラギノか、Web フォントの Zen Kaku Gothic New と Zen Maru Gothic で表示されます。作者が公開している登壇資料とは字形が少し違って見えることがあります。
 
 ## 挿絵について
 
@@ -66,7 +60,6 @@ python3 tools/check-all.py deck.md --all
 
 ```bash
 sh examples/sample/fetch-illustrations.sh
-sh examples/sample-dark/fetch-illustrations.sh
 ```
 
 ## License

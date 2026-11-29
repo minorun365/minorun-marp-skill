@@ -32,7 +32,7 @@ def theme_css(md: Path) -> Path:
     return css
 
 
-def jobs(md: Path, pdf: Path, theme: str, all_slides: bool) -> list[tuple[str, list[str]]]:
+def jobs(md: Path, pdf: Path, all_slides: bool) -> list[tuple[str, list[str]]]:
     py = [sys.executable]
     smell = py + [str(TOOLS / "check-ai-smell.py"), str(md)] + (["--all"] if all_slides else [])
     out = [
@@ -50,14 +50,6 @@ def jobs(md: Path, pdf: Path, theme: str, all_slides: bool) -> list[tuple[str, l
             ("SVGの文字と箱", ["node", str(TOOLS / "check-svg-box-fit.mjs"), *svgs]),
             ("SVGの間隔", ["node", str(TOOLS / "check-svg-spacing.mjs"), *svgs]),
         ]
-    if theme == "minorun-dark":
-        out += [
-            ("図の中の文字", py + [str(TOOLS / "check-figure-text.py"), str(pdf)]),
-            ("黒地の下端と右端", py + [str(TOOLS / "check-dark-margins.py"), str(pdf)]),
-            ("黒地の縦の間隔", py + [str(TOOLS / "check-dark-gaps.py"), str(pdf)]),
-        ]
-        if svgs:
-            out.append(("SVGの明度比", ["node", str(TOOLS / "check-svg-contrast.mjs"), *svgs]))
     return out
 
 
@@ -85,7 +77,7 @@ def main() -> int:
         return 1
     print(f"PDF を書き出しました（{time.time() - t0:.0f}秒）: {pdf.name}")
     with ThreadPoolExecutor(max_workers=6) as pool:
-        results = list(pool.map(run, jobs(md, pdf, css.stem, "--all" in sys.argv)))
+        results = list(pool.map(run, jobs(md, pdf, "--all" in sys.argv)))
     for name, rc, _, sec in results:
         print(f"  {'NG' if rc else 'OK'}  {name}（{sec:.1f}秒）")
     bad = [(n, o) for n, rc, o, _ in results if rc]

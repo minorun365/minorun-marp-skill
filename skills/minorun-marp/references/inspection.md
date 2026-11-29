@@ -71,7 +71,8 @@ python3 tools/check-all.py deck.md --all    # 新しいデッキ。文の検査�
 | `check-object-balance.mjs` | 画像・表・吹き出しの前後の余白、吹き出しが指す先までの距離 | 全テーマ |
 | `check-line-breaks.py` | 1行10字台の積み上げ、読点の後ろの切れ端、原稿に無い自動の折り返し | 全テーマ |
 | `check-svg-box-fit.mjs`・`check-svg-spacing.mjs` | SVG の文字と箱の余白、箱・行・線の間隔 | `images/` に SVG があるとき |
-| `check-figure-text.py`・`check-dark-margins.py`・`check-dark-gaps.py`・`check-svg-contrast.mjs` | 図の中の小さい文字、下端と右端の空き、図と本文の間隔、図形の明度比 | 黒地テーマ |
+
+図の中の16pt未満の文字は、別に `python3 tools/check-figure-text.py deck.pdf` で測る。白い台紙に描いた図の箱の縁の詰まりも見るなら `--bg light` を付ける。
 
 流用したスライドの図の対応は、別に `python3 tools/check-reuse-diff.py new.md old.md` で流用元と突き合わせる。
 

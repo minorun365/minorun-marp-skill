@@ -1,6 +1,6 @@
 ---
 name: minorun-marp
-description: 人前で話す登壇・講義スライドを Marp で作る・直すときの型。ストーリーの組み方、見出しと本文の文言、図と挿絵、余白と検査、尺の見積り、2つのテーマ（淡色の minorun-glass・黒地の minorun-dark）。「登壇スライドを作って」「LTの資料」「講義資料の構成を考えて」「図が見づらい」「余白が変」と言われたら、書き始める前に読む。
+description: 人前で話す登壇・講義スライドを Marp で作る・直すときの型。ストーリーの組み方、見出しと本文の文言、図と挿絵、余白と検査、尺の見積り、淡色のテーマ minorun-glass。「登壇スライドを作って」「LTの資料」「講義資料の構成を考えて」「図が見づらい」「余白が変」と言われたら、書き始める前に読む。
 ---
 
 # 登壇スライドの型
@@ -35,8 +35,7 @@ description: 人前で話す登壇・講義スライドを Marp で作る・直�
 | 講義・ハンズオン・範囲の決まった講座、相手と映してそのまま送る資料 | `references/lecture.md` |
 | 何分で着地するかを見積もる | `references/timing.md` |
 | 余白を測る、Marp の書き方で詰まった、書き出したあとの検査と目視 | `references/inspection.md` |
-| 淡色のテーマ（minorun-glass）で作る | `references/theme-glass.md` |
-| 黒地のテーマ（minorun-dark）で作る・直す | `references/theme-dark.md` |
+| テーマ（minorun-glass）で作る・直す | `references/theme-glass.md` |
 
 ## 着手の順序
 
@@ -57,10 +56,7 @@ description: 人前で話す登壇・講義スライドを Marp で作る・直�
 
 ## テーマ
 
-| テーマ | `theme:` | 使う場面 |
-|---|---|---|
-| 淡色のガラス | `minorun-glass` | 新しく作るデッキの既定 |
-| 黒地にシアン | `minorun-dark` | 黒地で作りたいとき、既存の黒地のデッキを直すとき |
+テーマは淡いターコイズの地にガラスのカードを重ねた `minorun-glass` の1つで、フロントマターに `theme: minorun-glass` と書く。
 
 - 共用のテーマCSSは書き換えない。資料ごとの調整は、フロントマター直後の `<style>` か、そのスライドだけの `<style scoped>` に書く
 - 文字の大きさ・影・色などテーマの見た目そのものへの指摘は、テーマのCSSへ戻す。デッキの `<style scoped>` だけで直すと、次のデッキで同じ指摘を受ける

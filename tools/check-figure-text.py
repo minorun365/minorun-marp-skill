@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """図・箱の中の文字を全ページ実測する。①小さすぎる文字 ②箱の縁に詰まった文字。
 
-    python3 tools/check-figure-text.py <deck.pdf> [--min-pt 16] [--min-pad 14] [--bg dark|light]
+    python3 tools/check-figure-text.py <deck.pdf> [--min-pt 16] [--min-pad 14] [--bg light|dark]
 
 SVG のソースに 21px と書いてあっても、`![center w:820]` で縮めて貼ると 13pt になる。
 書き出した PDF から実寸で測るのが唯一確実。
 
 - ① pt は版面 1280x720 基準。ページ下端のページ番号・フッターは除外する
 - ② 文字の左右の直近の画素がスライドの背景色でないとき「箱の中」とみなし、背景色になるまでの距離を測る。
-  吹き出し・補足ボックス・SVG の箱すべてに効く。--bg で背景を指定する（既定は黒地の dark）
+  吹き出し・補足ボックス・SVG の箱すべてに効く。②は --bg で背景（白地 light・黒地 dark）を指定したときだけ測る。
+  minorun-glass は地がグラデーションで背景色を1つに決められないので、図を白い台紙に描いたページで --bg light を付ける
   文字が箱の外へはみ出しているケースは背景が隣接するので拾えない。そちらは check-svg-box-fit.mjs の担当
 - 直し方: 文言を短くする → 箱を広げる → 図の幅を上げる → font-size を上げる、の順
 
@@ -29,10 +30,10 @@ def main():
     pdf = sys.argv[1]
     min_pt = opt("--min-pt", 16.0)
     min_pad = int(opt("--min-pad", 14))
-    bg = opt("--bg", "dark", str)
+    bg = opt("--bg", None, str)
     if bg == "dark":
         is_bg = lambda px: px[0] < 24 and px[1] < 24 and px[2] < 24
-    else:
+    elif bg == "light":
         is_bg = lambda px: px[0] > 235 and px[1] > 235 and px[2] > 235
 
     n = int(subprocess.run(["pdfinfo", pdf], capture_output=True, text=True).stdout.split("Pages:")[1].split()[0])
@@ -52,6 +53,8 @@ def main():
         small = [(round(s), t[:24]) for *_, s, t in lines if s < min_pt]
         if small:
             ng += 1; print(f"NG p{p:>2} 小さい文字（{min_pt:g}pt未満）:", sorted(set(small))[:8])
+        if bg is None:
+            continue
 
         png = subprocess.run(["mutool", "draw", "-r", "96", "-w", "1280", "-h", "720", "-o", "-", "-F", "png",
                               pdf, str(p)], capture_output=True).stdout
