@@ -2,6 +2,7 @@
 # 見本デッキの挿絵を「いらすとや」から取得する。画像はこのリポジトリに同梱していない。
 # 利用条件は https://www.irasutoya.com/p/terms.html を確かめてください。
 set -e
+mkdir -p "$(dirname "$0")/images"
 cd "$(dirname "$0")/images"
 B=https://blogger.googleusercontent.com/img/b/R29vZ2xl
 # 複雑なプレゼンのスライドのイラスト
