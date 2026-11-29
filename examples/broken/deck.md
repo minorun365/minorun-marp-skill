@@ -121,3 +121,25 @@ python3 tools/check-figure-text.py deck.pdf
 <!-- _class: crosshead -->
 
 # まずは手元の1本を、<br>測るところから始めてみませんか？
+
+---
+
+# 見出しのすぐ下が表で、前後も詰まっている
+
+<style scoped>
+table { margin: 0.4em 0 0.4em !important; }
+</style>
+
+| 測るもの | 下限 |
+| --- | --- |
+| 図の中の文字 | 16pt |
+
+表の前後を詰めて収めたスライドです。
+
+---
+
+# 構成図を白い台紙ごと貼っている
+
+図の地が白いままなので、黒い版面から浮いて見えます。
+
+![center w:520](./images/architecture-white.png)

@@ -6,16 +6,19 @@
 PC用（preview.png）は横4列、スマホ用（preview-sp.png）は横2列。
 README は <picture> で画面幅に応じてどちらかを出す。
 
-    uv run examples/sample/build-preview.py
+    uv run examples/sample/build-preview.py                        # examples/sample
+    uv run examples/sample/build-preview.py examples/sample-dark   # 黒地の見本
 """
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
 from PIL import Image
 
-HERE = Path(__file__).resolve().parent
-BG = (42, 42, 49)
+HERE = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parent
+# 一覧の地の色は、黒地のテーマなら暗く、淡色のテーマなら明るくする
+BG = (42, 42, 49) if "minorun-dark" in (HERE / "deck.md").read_text(encoding="utf-8")[:300] else (214, 228, 234)
 
 # (出力名, 列数, 1枚の幅, 外周の余白, 間隔)
 LAYOUTS = [

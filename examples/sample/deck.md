@@ -1,97 +1,56 @@
 ---
 marp: true
+lang: ja
 paginate: true
-theme: minorun-dark
+theme: minorun-glass
 ---
-
-<style>
-.win { position:relative; border-radius:18px; margin:8px 0 28px; padding:22px 0 4px; overflow:hidden;
-  background:linear-gradient(165deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.045) 100%);
-  border:1px solid rgba(255,255,255,.14); box-shadow:0 18px 44px rgba(0,0,0,.45); }
-.win::before { content:""; position:absolute; left:0; right:0; top:0; height:3px;
-  background:linear-gradient(90deg, #00c4e4 0%, #7fe3f5 45%, rgba(127,227,245,0) 100%); }
-.win pre { background:transparent !important; box-shadow:none; margin:0; padding:0 28px 16px; font-size:21.5pt; line-height:1.3; }
-.win pre code { color:#f2f1f5; background:transparent; }
-table { display:table !important; width:100%; border-collapse:collapse !important; background:transparent !important; border:none !important; font-size:22pt; }
-table thead, table tbody, table tr { background:transparent !important; border:none !important; }
-table th { background:transparent !important; color:#a09aa4 !important; font-weight:600; font-size:18pt;
-  text-align:left; padding:0 .7em .55em; border:none !important; border-bottom:1px solid #3a3640 !important; }
-table td { background:transparent !important; color:#b5b0ba !important; padding:.5em .7em; white-space:nowrap;
-  border:none !important; border-bottom:1px solid #221f28 !important; }
-table tr:last-child td { border-bottom:none !important; }
-table td:first-child { color:#ffffff !important; font-weight:700; }
-img[alt~="center"] { display:block; margin:28px auto 32px; }
-.win { margin-top:24px !important; margin-bottom:40px !important; }
-/* 結論：濃い灰色のベタ塗りに白の太字。引用：枠線なし、左端のテーマ色の縦線 */
-.callout { width:88%; margin:30px auto 0; border-radius:18px; padding:20px 40px;
-  background:#555561; color:#ffffff; font-weight:700; text-align:center; font-size:26pt; }
-.quote { position:relative; width:fit-content; max-width:100%; border-radius:4px 12px 12px 4px; padding:18px 36px; margin:26px 0 30px;
-  background:linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,.02)); }
-.quote::before { content:""; position:absolute; left:0; top:0; bottom:0; width:3px;
-  background:linear-gradient(180deg, #00c4e4, rgba(0,196,228,0)); }
-.quote p { margin:0; font-size:24pt; line-height:1.5; }
-.quote p + p { margin-top:14px; }
-/* 挿絵。右端は本文の左右余白より内側へ。インラインの style 属性は Marp が落とすのでクラスで書く */
-.ill { position:absolute; right:118px; bottom:90px; width:260px; }
-.ill.low { bottom:70px; }
-.ill.sm { width:200px; }
-</style>
 
 <!-- _class: top -->
 <!-- _paginate: false -->
 
-# AIに作らせたスライドが<br>なぜか薄くなる問題
+## Sample Deck
 
-<br><br>
+# AIに作らせたスライドが<br>なぜか薄くなる問題
 
 サンプルデッキ
 
 ---
 
 <!-- _class: crosshead -->
+<!-- _paginate: false -->
 
-# AIにスライドを作らせたこと、<br>ありますか？
+# AIに資料づくり、<br>頼んでますか？
 
 ---
 
 # こうなりがち
 
-勉強会の資料をAIに頼むと、だいたいこう仕上がります。
-
-- 全ページが「見出し＋カード3枚」の同じ形
-- 見出しが全部、同じ長さの体言止め
-- 図の文字が小さくて、後ろの席から読めない
-
-体裁は整っているのに、**話が頭に残りません**。
-
 <img src="./images/irasutoya-complex-slide.png" class="ill">
 
----
+勉強会の資料をAIに頼むと、だいたいこう仕上がります。
 
-# 薄さの正体は「聞き手が置き去り」
-
-AIは、書けることを全部、同じ重さで並べてしまいます。
-
-![center w:860](./images/before-after.svg)
-
-直すのは文章の上手さではなく、話の順番と見せ方です。
+- 全ページが同じ形のカード3枚
+- 見出しが全部同じ長さの体言止め
+- 図の文字が小さくて読めない
 
 ---
 
 <!-- _class: crosshead -->
+<!-- _paginate: false -->
 
-# じゃあ、どこを直せばいいの？
+# じゃあ、<br>どこを直せばいいの？
 
 ---
 
 # 直すのは3か所だけ
 
-話・書き出し・確認の3か所を、この順番で直します。
+話、書き出し、確認の3か所を、この順番で直します。
 
-![center w:1000](./images/flow.svg)
-
-見た目から直すと、話の順番を変えたときに
-全部やり直しになります。
+<div class="flow">
+<div><img src="./images/irasutoya-whiteboard.png"><b>話の順番を決める</b><span>聞き手の疑問の順に<br>1枚ずつ開く</span></div>
+<div><img src="./images/irasutoya-ruler.png"><b>余白を測る</b><span>目分量で置かず<br>数字で決める</span></div>
+<div><img src="./images/irasutoya-magnifier.png"><b>全ページを見る</b><span>検査のあとに<br>自分の目で確かめる</span></div>
+</div>
 
 ---
 
@@ -100,25 +59,22 @@ AIは、書けることを全部、同じ重さで並べてしまいます。
 スライドの枚数より先に、話の順番を決めます。
 
 - 概念の定義から始めない
-- 中扉には、聞き手の心の声を書く
-- 答えは先に出さず、1スライドずつ開く
+- 中扉には聞き手の心の声を書く
+- 答えは先に出さず1枚ずつ開く
 
-<div class="callout">アジェンダも、まとめも作りません</div>
+<p class="point"><mark>アジェンダも、まとめも作りません</mark></p>
 
 ---
 
 # 見た目は目分量で決めない
 
-「もう少し余白を」と言われても、値を勘で動かしません。
-
-| 測るもの | 下限 | 使う検査 |
-| --- | --- | --- |
-| 図の中の文字 | 16pt | check-figure-text |
-| 文字と箱の縁 | 14px | check-svg-box-fit |
-| 図と本文の間隔 | 36px | check-dark-gaps |
-| 中身とスライド下端 | 60px | check-dark-margins |
-
 測った数字が、そのまま直す量になります。
+
+| 測るもの | 使う検査 | 下限 |
+|---|---|---|
+| 図の中の文字 | check-figure-text | 16pt |
+| 文字と箱の縁 | check-svg-box-fit | 14px |
+| 物と前後の文字 | check-object-balance | 36px |
 
 ---
 
@@ -126,49 +82,52 @@ AIは、書けることを全部、同じ重さで並べてしまいます。
 
 検査の名前まで指定しなくても、スキルが手順を知っています。
 
-<div class="quote">
-
-勉強会の20分のスライドを、黒地のテーマで作ってください。<br>聞き手は、AIを使い始めたばかりのエンジニアです。
-
-書き出したら検査を通して、全ページを見てから見せてください。
-
-</div>
-
-聞き手と尺を伝えれば、エージェントが**話の順番から組み立て**ます。
+<div class="prompt">勉強会の20分のスライドを作ってください。<br>聞き手は、AIを使い始めたばかりのエンジニアです。</div>
 
 ---
 
-# 書き出したら検査をまとめて通す
+# 準備は3ステップ
 
-見た目の検査は、書き出したPDFに対して毎回かけます。
+スキルを入れたら、あとは聞き手と尺を伝えるだけです。
 
-<div class="win">
+<div class="steps">
+<div><b>01</b><span>スキルを<br>入れる</span></div>
+<div><b>02</b><span>聞き手と尺を<br>伝える</span></div>
+<div><b>03</b><span>検査して<br>目で見る</span></div>
+</div>
+
+---
+
+# 検査はまとめて1回で
+
+書き出しと検査は、1つのコマンドで並列に流れます。
 
 ```bash
-marp --no-stdin deck.md --pdf --allow-local-files
-python3 tools/check-dark-margins.py deck.pdf
-python3 tools/check-dark-gaps.py deck.pdf
-python3 tools/check-figure-text.py deck.pdf
+python3 tools/check-all.py deck.md --all
 ```
-
-</div>
-
-1つでもNGが出たら、全ページを直してからもう一度。
 
 ---
 
-# …検査が通れば完成！ではないんです
+<!-- _class: feature -->
 
-- 検査は描かれた要素しか測れない
-- 矢印が消えた図は、全部OKで通ってしまう
-- 最後は全ページを画像にして、<strong>自分の目で見る</strong>
+# 後ろの席からも読める！
 
-検査OKと目視OKは、別々に報告します。
+<img src="./images/irasutoya-applause.png" class="feat">
 
-<img src="./images/irasutoya-magnifier.png" class="ill sm">
+図の中の文字は<br><mark>16pt以上かを機械で確かめます</mark>。
 
 ---
 
 <!-- _class: crosshead -->
+<!-- _paginate: false -->
 
-# まずは手元の1本を、<br>測るところから始めてみませんか？
+# まずは手元の1本を<br>測ってみませんか？
+
+---
+
+<!-- _class: end -->
+<!-- _paginate: false -->
+
+# Thank you!
+
+サンプルデッキ
