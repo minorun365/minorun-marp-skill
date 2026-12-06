@@ -82,6 +82,26 @@ const results = await page.evaluate(() => {
       const label = (c.className || c.tagName).toString().slice(0, 24);
       out.push({ page: i + 1, kind: 'obj', label, up, down });
     });
+    // 中身がページの下端・右端からはみ出していないか。下端・右端から 32px 以内に入った物も止める
+    flow.forEach((c) => {
+      if (c.tagName === 'H1' || c.tagName === 'H2') return;
+      const r = c.getBoundingClientRect();
+      const bottom = (sr.bottom - r.bottom) / k; const right = (sr.right - r.right) / k;
+      if (bottom < 32 || right < 32) {
+        out.push({ page: i + 1, kind: 'over', label: (c.className || c.tagName).toString().slice(0, 24), bottom, right });
+      }
+    });
+    // 文字が挿絵（img.ill）に重なっていないか。高さの重なる行と挿絵の横の間が 24px 未満なら止める
+    sec.querySelectorAll('img.ill').forEach((m) => {
+      const ir = m.getBoundingClientRect();
+      sec.querySelectorAll('p, li, h1, td').forEach((t) => {
+        const rg = document.createRange(); rg.selectNodeContents(t);
+        [...rg.getClientRects()].filter((x) => x.width > 1).forEach((x) => {
+          const gapX = Math.max(ir.left - x.right, x.left - ir.right) / k; const overY = x.bottom > ir.top && x.top < ir.bottom;
+          if (overY && gapX < 24) out.push({ page: i + 1, kind: 'ill', gap: gapX, text: (t.textContent || '').trim().slice(0, 16) });
+        });
+      });
+    });
     const imgs = [...sec.querySelectorAll('img')].map((m) => m.getBoundingClientRect()).filter((r) => r.width > 120);
     sec.querySelectorAll('.bubble.tail-l, .bubble.tail-r, .bubble.tail-d').forEach((b) => {
       const br = b.getBoundingClientRect(); const left = b.classList.contains('tail-l');
@@ -108,7 +128,11 @@ await browser.close();
 let ng = 0;
 for (const r of results) {
   const flags = [];
-  if (r.kind === 'obj') {
+  if (r.kind === 'ill') {
+    flags.push('ILL-OVERLAP');
+  } else if (r.kind === 'over') {
+    flags.push(r.bottom < 0 || r.right < 0 ? 'OVERFLOW' : 'EDGE-NEAR');
+  } else if (r.kind === 'obj') {
     if (r.up !== null && r.up < 36) flags.push('OBJ-TIGHT(上)');
     if (r.down !== null && r.down < 36) flags.push('OBJ-TIGHT(下)');
     if (r.up !== null && r.down !== null && Math.abs(r.up - r.down) > 16) flags.push('OBJ-UNEVEN');
@@ -116,7 +140,7 @@ for (const r of results) {
   else if (r.gap < 48) flags.push('BUBBLE-NEAR');
   if (flags.length) ng++;
   if (flags.length || showAll) {
-    const d = r.kind === 'obj'
+    const d = r.kind === 'ill' ? `「${r.text}」と挿絵の横の間 ${r.gap.toFixed(0)}px（24px以上）` : r.kind === 'over' ? `${r.label} 下端まで=${r.bottom.toFixed(0)} 右端まで=${r.right.toFixed(0)}` : r.kind === 'obj'
       ? `${r.label} 上=${r.up === null ? '-' : r.up.toFixed(0)} 下=${r.down === null ? '-' : r.down.toFixed(0)}`
       : `吹き出し→画像 ${r.gap.toFixed(0)}px`;
     console.log(`p${r.page}: ${flags.join(' ') || 'ok'}  ${d}`);
