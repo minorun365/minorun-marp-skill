@@ -123,6 +123,18 @@ for (const f of files) {
         if (d > 0 && d < IMG_PAD) out.push(`挿絵 ${Math.round(im.x)},${Math.round(im.y)} と文字「${t.s.slice(0, 14)}」の間が ${Math.round(d)}px（${IMG_PAD}px以上）`);
       }
     }
+    // ⑦ 吹き出し（しっぽ込み、class="bubble" の path）と公式アイコンが近すぎる。しっぽの先がアイコンに張り付くのを止める。
+    //   縁まで塗られた SVG のアイコンだけを見る。挿絵の PNG は透明な余白があり、話し手に寄せた吹き出しは正しい置き方
+    for (const bp of svg.querySelectorAll('path.bubble')) {
+      const b = bp.getBBox(), bb = { x: b.x, y: b.y, w: b.width, h: b.height };
+      const icons = [...svg.querySelectorAll('image')].filter(i => (i.getAttribute('href') || '').startsWith('data:image/svg'))
+        .map(i => { const g = i.getBBox(); return { x: g.x, y: g.y, w: g.width, h: g.height }; });
+      for (const im of icons) {
+        const inside = im.x >= bb.x && im.y >= bb.y && im.x + im.w <= bb.x + bb.w && im.y + im.h <= bb.y + bb.h;
+        const d = gap(bb, im);
+        if (!inside && d < IMG_PAD) out.push(`吹き出し ${Math.round(bb.x)},${Math.round(bb.y)} とアイコン ${Math.round(im.x)},${Math.round(im.y)} の間が ${Math.round(d)}px（${IMG_PAD}px以上）`);
+      }
+    }
     return [...new Set(out)];
   }, BOX_GAP, LINE_GAP, SEG, LINE_PAD, IMG_PAD, FRAME_PAD);
   for (const r of res) { ng++; console.log(`NG ${path.basename(f)} ${r}`); }

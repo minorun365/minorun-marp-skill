@@ -11,6 +11,9 @@
 長さは「見せたい長さ＋4px」を border に書き、位置の負値は見せたい長さのままにする
 （例：border-left: 48px と right: -44px）。
 
+図（SVG）の吹き出しも見る。影つきの三角形を本体の四角と別の図形で重ねると、付け根に影の線が残るため、
+本体としっぽを1本の path で描いているかを確かめる。
+
 使い方: python3 tools/check-bubble-tails.py "<deck>.md"
 """
 import re, sys
@@ -53,6 +56,25 @@ def main(path):
             ng += 1
             print(f'NG p{page}（{line}行目の<style>） {sel}: ' + '／'.join(miss))
     print(f'しっぽ {n} 個を走査、NG {ng} 個' + ('' if ng else '（継ぎ目の出ない書き方）'))
+    return (1 if ng else 0) | svg_tails(path, md)
+
+
+def svg_tails(path, md):
+    """図（SVG）の吹き出し。影つきの三角形を本体と別の図形で重ねると、付け根に影の線が残る。
+    本体としっぽは1本の <path> の輪郭で描く。"""
+    import os
+    tri = re.compile(r'<path\b[^>]*\bd="\s*M[^"A-Za-z]*(?:L[^"A-Za-z]*){2}[zZ]\s*"[^>]*>')
+    ng = seen = 0
+    for name in sorted(set(re.findall(r'\(([^)\s]+\.svg)\)', md))):
+        f = os.path.join(os.path.dirname(path), name)
+        if not os.path.exists(f):
+            continue
+        seen += 1
+        hits = [m.group(0) for m in tri.finditer(open(f, encoding='utf-8').read()) if 'filter=' in m.group(0)]
+        if hits:
+            ng += 1
+            print(f'NG {name}: 影つきの三角形が {len(hits)} 個、本体と別の図形で描かれている。吹き出しは本体としっぽを1本の path にする')
+    print(f'図 {seen} 点の吹き出しを走査、NG {ng} 点')
     return 1 if ng else 0
 
 

@@ -63,14 +63,16 @@ python3 tools/check-all.py deck.md --all    # 新しいデッキ。文の検査�
 
 | 検査 | 見るもの | 対象 |
 |---|---|---|
-| `check-ai-smell.py` | 決め台詞、見出しの読点、型の反復、見立ての名詞など文の型。和訳した用語と「〜まま」は書き換えていないスライドにも毎回当てる | 全テーマ |
+| `check-ai-smell.py` | 決め台詞、見出しの読点、型の反復、見立ての名詞など文の型。図（SVG）の中の文字にも当てる。和訳した用語・「〜まま」・比喩の動詞は書き換えていないスライドにも毎回当てる | 全テーマ |
 | `check-lead-text.py` | 見出しの直後が箇条書き・表・図・吹き出しで始まるスライド | 全テーマ |
 | `check-table-margin.py` | 表の前後の間隔を詰める `<style scoped>` | 全テーマ |
-| `check-bubble-tails.py` | 吹き出しのしっぽの継ぎ目に線が出る書き方 | 全テーマ |
+| `check-bubble-tails.py` | 吹き出しのしっぽの継ぎ目に線が出る書き方。図の中で本体と別の図形で描いた影つきのしっぽ | 全テーマ |
+| `check-emphasis.py` | 1スライドに2か所以上の強調、強調のある本文スライドが25%未満か60%超。相手へ送るデッキ（`<!-- audience: client -->`）は1か所でも | 全テーマ |
+| `check-page-count.py` | 原稿の区切りの数と PDF のページ数の食い違い（直前に空行の無い `---` が見出しとして読まれ、ページがくっつく） | 全テーマ |
 | `check-cloud-icons.py` | 構成図の台紙、公式アイコンの無いクラウドの解説 | 全テーマ |
 | `check-object-balance.mjs` | 画像・表・吹き出しの前後の余白、吹き出しが指す先までの距離、下端・右端からのはみ出し、文字と挿絵の重なり | 全テーマ |
 | `check-line-breaks.py` | 1行10字台の積み上げ、読点の後ろの切れ端、原稿に無い自動の折り返し | 全テーマ |
-| `check-svg-box-fit.mjs`・`check-svg-spacing.mjs` | SVG の文字と箱の余白、箱・行・線の間隔 | `images/` に SVG があるとき |
+| `check-svg-box-fit.mjs`・`check-svg-spacing.mjs` | SVG の文字と箱の余白、箱・行・線の間隔、吹き出しとアイコンの近さ | `images/` に SVG があるとき |
 
 図の中の16pt未満の文字は、別に `python3 tools/check-figure-text.py deck.pdf` で測る。白い台紙に描いた図の箱の縁の詰まりも見るなら `--bg light` を付ける。
 

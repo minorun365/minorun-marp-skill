@@ -38,10 +38,13 @@ PATTERNS = [
      "「届いたままの」「空欄のまま」のように状態が続くことを言う「〜まま」は機械の文に見える。何をするか・何が入っているかを書く"),
     ("たとえ言葉", r"見張り番|門番|番人|守る側のAI", "機能をたとえ言葉で言い換えない。認証情報・ポリシー・判定用のモデルのように、画面や API で触る名前で書く"),
     ("見立ての名詞", r"道具|部品|地図|窓口|武器|土台|相棒|近道|橋渡し|レシピ|頭脳", "仕組みや概念を手で触れる物に見立てて呼ばない。サービス・機能・ツール・全体像のように実際の名前で呼ぶか、何をするかを動詞で書く"),
+    ("比喩の動詞", r"(手順書|資料|ログ|マニュアル|ドキュメント|文書|台帳|記録|ナレッジ)を引[くきけいか]",
+     "辞書を引くの比喩で「手順書を引く」と書かない。聞き手が日常で使わない用法で、機械の文に見える。探す・読む・調べるのように何をするかの動詞で書く"),
 ]
 
 # HEAD との差分に関係なく、毎回デッキ全体へ当てる型。規則を足す前に作ったデッキにも当てるため。
-ALWAYS = {"和訳した用語", "〜まま"}
+ALWAYS = {"和訳した用語", "〜まま", "比喩の動詞"}
+BASE = Path(".")
 
 
 def slides(text):
@@ -50,10 +53,16 @@ def slides(text):
 
 def visible(block):
     """CSS・HTMLタグ・コメントを落として、画面に出る文字だけにする。"""
+    # 図（SVG）の中の文字も画面に出るので、同じ型を当てる
+    figs = []
+    for name in re.findall(r"\]\((\./[^)\s]+\.svg)\)", block):
+        f = BASE / name
+        if f.exists():
+            figs += [s.strip() for s in re.findall(r">([^<>]+)</text>", f.read_text(encoding="utf-8")) if s.strip()]
     b = re.sub(r"<style scoped>.*?</style>", "", block, flags=re.S)
     b = re.sub(r"<!--.*?-->", "", b, flags=re.S)
     b = re.sub(r"<[^>]+>", "", b)
-    return [ln.rstrip() for ln in b.split("\n") if ln.strip()]
+    return [ln.rstrip() for ln in b.split("\n") if ln.strip()] + figs
 
 
 def bullet_monotony(lines):
@@ -78,6 +87,8 @@ def main():
         print(__doc__)
         return 2
     path = Path(args[0])
+    global BASE
+    BASE = path.parent
     now = slides(path.read_text(encoding="utf-8"))
 
     targets = list(range(1, len(now)))
