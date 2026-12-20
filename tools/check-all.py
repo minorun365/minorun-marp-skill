@@ -42,6 +42,7 @@ def jobs(md: Path, pdf: Path, all_slides: bool) -> list[tuple[str, list[str]]]:
         ("吹き出しのしっぽ", py + [str(TOOLS / "check-bubble-tails.py"), str(md)]),
         ("強調の量", py + [str(TOOLS / "check-emphasis.py"), str(md)]),
         ("ページ数", py + [str(TOOLS / "check-page-count.py"), str(md), str(pdf)]),
+        ("スクショの余白", ["uv", "run", "--quiet", str(TOOLS / "check-shot-padding.py"), str(md)]),
         ("構成図の台紙とアイコン", py + [str(TOOLS / "check-cloud-icons.py"), str(md)]),
         ("物の前後の余白", ["node", str(TOOLS / "check-object-balance.mjs"), str(md)]),
         ("改行", py + [str(TOOLS / "check-line-breaks.py"), str(pdf)]),

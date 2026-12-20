@@ -73,7 +73,6 @@ theme: minorun-glass
 | 測るもの | 使う検査 | 下限 |
 |---|---|---|
 | 図の中の文字 | check-figure-text | 16pt |
-| 文字と箱の縁 | check-svg-box-fit | 14px |
 | 物と前後の文字 | check-object-balance | 36px |
 
 ---

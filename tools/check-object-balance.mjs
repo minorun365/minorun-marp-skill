@@ -7,6 +7,7 @@
 // 判定（1280×720 換算の px）:
 //   OBJ-TIGHT   物と前後の文字の間が 36px 未満（段落どうしは約1行空くのに、物の前後だけ詰まる）
 //   OBJ-UNEVEN  物の上と下の余白の差が 16px を超える（上だけ・下だけ詰まって見える）
+//   BOTTOM-NEAR 中身の下端が、テーマの下の余白の8割より下まで入り込んでいる（minorun-glass だけ。下の余白が広いテーマでは、32px の基準だと画像が下端に迫って見えるページを通してしまう）
 //   BUBBLE-FAR  吹き出しの本体と、指している画像の端が 64px より離れている（何を指すか分からない）
 //   BUBBLE-NEAR 吹き出しの本体と画像の端が 48px 未満（しっぽの先が画像にくっついて見える）
 //
@@ -53,7 +54,7 @@ await page.goto('file://' + html, { waitUntil: 'networkidle0' });
 const broken = await page.evaluate(() => [...document.images].filter((m) => !m.naturalWidth).map((m) => m.getAttribute('src')));
 if (broken.length) { console.log('画像が読めない:', broken.join(', ')); await browser.close(); process.exit(2); }
 
-const results = await page.evaluate(() => {
+const results = await page.evaluate((glass) => {
   const out = [];
   const secs = [...document.querySelectorAll('section[id]')];
   const textRect = (el) => {
@@ -89,6 +90,9 @@ const results = await page.evaluate(() => {
       const bottom = (sr.bottom - r.bottom) / k; const right = (sr.right - r.right) / k;
       if (bottom < 32 || right < 32) {
         out.push({ page: i + 1, kind: 'over', label: (c.className || c.tagName).toString().slice(0, 24), bottom, right });
+      } else if (glass && !/crosshead|top|end|profile/.test(sec.className)) {
+        const pad = parseFloat(getComputedStyle(sec).paddingBottom) || 0;
+        if (bottom < pad * 0.8) out.push({ page: i + 1, kind: 'low', label: (c.className || c.tagName).toString().slice(0, 24), bottom, need: pad * 0.8 });
       }
     });
     // 文字が挿絵（img.ill）に重なっていないか。高さの重なる行と挿絵の横の間が 24px 未満なら止める
@@ -122,7 +126,7 @@ const results = await page.evaluate(() => {
     });
   });
   return out;
-});
+}, (themeName || '').startsWith('minorun-glass'));
 await browser.close();
 
 let ng = 0;
@@ -130,6 +134,8 @@ for (const r of results) {
   const flags = [];
   if (r.kind === 'ill') {
     flags.push('ILL-OVERLAP');
+  } else if (r.kind === 'low') {
+    flags.push('BOTTOM-NEAR');
   } else if (r.kind === 'over') {
     flags.push(r.bottom < 0 || r.right < 0 ? 'OVERFLOW' : 'EDGE-NEAR');
   } else if (r.kind === 'obj') {
@@ -140,7 +146,7 @@ for (const r of results) {
   else if (r.gap < 48) flags.push('BUBBLE-NEAR');
   if (flags.length) ng++;
   if (flags.length || showAll) {
-    const d = r.kind === 'ill' ? `「${r.text}」と挿絵の横の間 ${r.gap.toFixed(0)}px（24px以上）` : r.kind === 'over' ? `${r.label} 下端まで=${r.bottom.toFixed(0)} 右端まで=${r.right.toFixed(0)}` : r.kind === 'obj'
+    const d = r.kind === 'low' ? `${r.label} 下端まで=${r.bottom.toFixed(0)}px（${r.need.toFixed(0)}px以上）。画像や図の高さを下げる` : r.kind === 'ill' ? `「${r.text}」と挿絵の横の間 ${r.gap.toFixed(0)}px（24px以上）` : r.kind === 'over' ? `${r.label} 下端まで=${r.bottom.toFixed(0)} 右端まで=${r.right.toFixed(0)}` : r.kind === 'obj'
       ? `${r.label} 上=${r.up === null ? '-' : r.up.toFixed(0)} 下=${r.down === null ? '-' : r.down.toFixed(0)}`
       : `吹き出し→画像 ${r.gap.toFixed(0)}px`;
     console.log(`p${r.page}: ${flags.join(' ') || 'ok'}  ${d}`);
