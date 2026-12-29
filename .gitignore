@@ -2,4 +2,4 @@
 *.pptx
 __pycache__/
 .DS_Store
-examples/**/images/irasutoya-*.png
+skills/**/images/irasutoya-*.png

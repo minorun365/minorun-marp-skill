@@ -65,7 +65,7 @@ description: 人前で話す登壇・講義スライドを Marp で作る・直�
 
 ## 書き出しと検査
 
-`theme/` と `tools/` を作業フォルダへ並べて置き、直すたびに次を流す。
+この SKILL.md と同じフォルダにある `theme/` と `tools/` を、作業フォルダへ並べてコピーし、直すたびに次を流す。
 
 ```bash
 python3 tools/check-all.py deck.md          # 書き換えたスライドの文と、全ページの見た目

@@ -5,6 +5,7 @@
 
 PC用（preview.png）は横4列、スマホ用（preview-sp.png）は横2列。
 README は <picture> で画面幅に応じてどちらかを出す。
+見本デッキは skills/minorun-marp/sample にあるので、先に deck.pdf を書き出しておく。
 
     uv run examples/sample/build-preview.py
 """
@@ -15,7 +16,8 @@ from pathlib import Path
 
 from PIL import Image
 
-HERE = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parent
+DECK = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else HERE.parents[1] / "skills/minorun-marp/sample"
 BG = (214, 228, 234)  # 一覧の地の色。テーマの地に合わせた淡いターコイズ
 
 # (出力名, 列数, 1枚の幅, 外周の余白, 間隔)
@@ -37,7 +39,7 @@ def render_pages(pdf: Path, width: int, outdir: Path) -> list[Path]:
 
 
 def main() -> None:
-    pdf = HERE / "deck.pdf"
+    pdf = DECK / "deck.pdf"
     with tempfile.TemporaryDirectory() as tmp:
         for name, cols, tile_w, margin, gap in LAYOUTS:
             pages = render_pages(pdf, tile_w, Path(tmp))
